@@ -30,6 +30,9 @@ A custom, Linux-centric Security Operations Center (SOC) home lab and detection 
 | `tests/` | Validation scripts for file tampering and privilege escalation scenarios. |
 | `docker-compose.yml` | Orchestration file to deploy the full SOC stack. |
 | `.env.example` | Environment variables template. |
+
+---
+
 ## Deployment & Usage
 
 ### 1. Spin Up the SIEM Stack (Docker)
@@ -88,64 +91,42 @@ sudo tcpdump -i any port 514 -n
 sudo tail -f /var/ossec/logs/alerts/alerts.log
 ```
 ## Project Goals
-● Centralized security monitoring
 
-● Linux endpoint visibility
-
-● Network traffic monitoring
-
-● Custom detection rules
-
-● File tampering detection
-
-● Privilege escalation detection
-
-● Automated incident response
-
-● Security event correlation
-
-● Attack simulation and validation
+- **Centralized Security Monitoring & Correlation** : Aggregate Linux endpoint and network telemetry into a unified platform for cross-source event correlation.
+- **Endpoint & Network Visibility** : Monitor system activity on Linux hosts alongside network traffic inspection.
+- **Custom Detection Engineering** : Author tailored rules to detect **file tampering** and **privilege escalation**.
+- **Automated Incident Response** : Trigger automated containment actions on confirmed threats.
+- **Attack Simulation & Validation** : Continuously test and validate detection coverage against simulated attacks.
 
 ## Technologies
-● SIEM / XDR: Wazuh, Wazuh REST API
 
-● Firewall & IDS: OPNsense, Suricata
-
-● Endpoint Telemetry: Linux Auditd
-
-● Automation & Containerization: Bash, Python, Docker, Docker Compose
-
-● Protocols & Standards: Syslog, Sigma Rules
+| Category | Stack |
+| :--- | :--- |
+| **SIEM / XDR** | Wazuh, Wazuh REST API |
+| **Firewall & IDS** | OPNsense, Suricata |
+| **Endpoint Telemetry** | Linux Auditd |
+| **Automation & Containers** | Bash, Python, Docker, Docker Compose |
+| **Protocols & Standards** | Syslog, Sigma Rules |
 
 ## Security Workflow
-```text
-Linux Endpoint
-      │
-      │ Auditd Logs
-      ▼
- Wazuh Agent
-      │
-      ▼
- Wazuh Manager
-      │
-      ├──────────────► Detection Rules
-      │
-      ├──────────────► Security Alerts
-      │
-      └──────────────► Active Response
-                            │
-                            ▼
-                     Host Containment
 
+```mermaid
+flowchart LR
+    subgraph Endpoint ["Endpoint Layer"]
+        L["Linux Endpoint"] -->|"Auditd Logs"| A["Wazuh Agent"]
+    end
 
-OPNsense
-   │
-   ├── Syslog ──────────────► Wazuh Manager
-   │
-   └── Suricata IDS
-            │
-            ▼
-      Security Events
+    subgraph Network ["Network Layer"]
+        O["OPNsense"] -->|"Suricata IDS"| E["Security Events"]
+    end
+
+    A --> M["Wazuh Manager"]
+    O -->|"Syslog"| M
+
+    M --> R["Detection Rules"]
+    M --> AL["Security Alerts"]
+    M --> AR["Active Response"]
+    AR --> HC["Host Containment"]
 ```
 ## Testing
 The project includes attack simulation scripts used to validate the detection pipeline.
