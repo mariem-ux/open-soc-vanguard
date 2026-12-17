@@ -1,6 +1,7 @@
 # Open SOC Vanguard 🛡️
 
 A custom, Linux-centric Security Operations Center (SOC) home lab and detection engineering pipeline built for real-time log ingestion, threat detection, and active threat containment.
+
 ![Wazuh](https://img.shields.io/badge/Wazuh-SIEM%2FXDR-0078D7?style=for-the-badge&logo=wazuh&logoColor=white)
 ![OPNsense](https://img.shields.io/badge/OPNsense-Firewall-D94F00?style=for-the-badge&logo=opnsense&logoColor=white)
 ![Suricata](https://img.shields.io/badge/Suricata-IDS-ED7D31?style=for-the-badge&logoColor=white)
