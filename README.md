@@ -40,7 +40,7 @@ Start the containerized Wazuh Manager, Indexer, and Dashboard stack:
 
 #### Clone the repository
 ```Bash
-git clone [https://github.com/mariem-ux/open-soc-vanguard.git](https://github.com/mariem-ux/open-soc-vanguard.git)
+git clone https://github.com/mariem-ux/open-soc-vanguard.git
 cd open-soc-vanguard
 ```
 #### Build and start the containers in detached mode
@@ -138,7 +138,7 @@ The project includes attack simulation scripts used to validate the detection pi
 #### Expected Workflow:
 
 ```text
-File Modification ──► Auditd Event ──► Wazuh Agent ──► Wazuh Manager ──► Custom Detection Rule ──► Security Alert ──► Active Response
+**File Modification** ──► **Auditd Event** ──► **Wazuh Agent** ──► **Wazuh Manager** ──► **Custom Detection Rule** ──► **Security Alert** ──► **Active Response**
 ```
 
 ### Privilege Escalation Test
@@ -148,7 +148,7 @@ File Modification ──► Auditd Event ──► Wazuh Agent ──► Wazuh M
 #### Expected Workflow:
 
 ```text
-Privilege Escalation Activity ──► Auditd Event ──► Wazuh Agent ──► Wazuh Manager ──► Detection Rule ──► Security Alert
+**Privilege Escalation Activity** ──► **Auditd Event** ──► **Wazuh Agent** ──► **Wazuh Manager** ──► **Detection Rule** ──► **Security Alert**
 ```
 ## Project Status
 Developed as a cybersecurity SOC home lab focused on detection engineering, security monitoring, and automated incident response.
