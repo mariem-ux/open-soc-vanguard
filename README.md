@@ -6,7 +6,6 @@ A custom, Linux-centric Security Operations Center (SOC) home lab and detection 
 ## Documentation & Reports
 
 * **Technical Architecture:** Detailed data flow and component integration can be found in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
-* **Full Report (PDF):** View the complete academic document in [`docs/Open_SOC_Vanguard_Report_comp.pdf`](docs/Open_SOC_Vanguard_Report_comp.pdf).
 ---
 
 ## System Architecture & Key Components
@@ -19,51 +18,18 @@ A custom, Linux-centric Security Operations Center (SOC) home lab and detection 
 
 ---
 
-##  Repository Structure
+## Repository Structure
 
-```text
-open-soc-vanguard/
-├── .env.example
-├── .gitignore
-├── docker-compose.yml
-├── LICENSE
-├── README.md
-├── config/
-│   ├── auditd/
-│   │   └── audit.rules
-│   ├── opnsense/
-│   │   └── syslog-suricata-notes.md
-│   └── wazuh/
-│       ├── local_rules.xml
-│       └── ossec.conf
-├── docker/
-│   ├── wazuh-dashboard/
-│   │   └── Dockerfile
-│   ├── wazuh-indexer/
-│   │   └── Dockerfile
-│   └── wazuh-manager/
-│       └── Dockerfile
-├── docs/
-│   ├── ARCHITECTURE.md
-│   ├── Open_SOC_Vanguard_Report_comp.pdf
-│   ├── diagrams/
-│      ├──network_topology.png
-       └──alert_processing_pipeline.png
-├── rules/
-│   ├── decoders/
-│   │   └── custom_decoders.xml
-│   └── sigma/
-│       └── sensitive_file_tampering.yml
-├── scripts/
-│   ├── active-response/
-│   │   └── host-containment.sh
-│   └── api/
-│       ├── requirements.txt
-│       └── wazuh_report.py
-└── tests/
-    ├── file_tampering_test.sh
-    └── privilege_escalation_test.sh
-```
+| Path | Description |
+| :--- | :--- |
+| `config/` | Core configuration files for Auditd (`audit.rules`), OPNsense (`syslog-suricata-notes.md`), and Wazuh (`local_rules.xml`, `ossec.conf`). |
+| `docker/` | Custom Dockerfiles for the Wazuh Dashboard, Indexer, and Manager containers. |
+| `docs/` | Detailed architecture documentation (`ARCHITECTURE.md`) and visual diagrams (`diagrams/`). |
+| `rules/` | Custom detection rules, including Wazuh decoders (`custom_decoders.xml`) and Sigma rules (`sensitive_file_tampering.yml`). |
+| `scripts/` | Automation scripts for active response (`host-containment.sh`) and API reporting (`wazuh_report.py`). |
+| `tests/` | Validation scripts for file tampering and privilege escalation scenarios. |
+| `docker-compose.yml` | Orchestration file to deploy the full SOC stack. |
+| `.env.example` | Environment variables template. |
 ## Deployment & Usage
 
 ### 1. Spin Up the SIEM Stack (Docker)
