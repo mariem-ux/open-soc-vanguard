@@ -49,6 +49,10 @@ docker compose up -d --build
 ```
 #### Access the Wazuh Dashboard at https://localhost:5601 once the containers are running.
 
+The dashboard displays real-time security alerts, alert level evolution, MITRE ATT&CK technique mappings, and active agent activity (`LubuntuVM`, `wazuh-server`):
+
+![Wazuh Security Events Dashboard](docs/screenshots/wazuh-security-dashboard.png)
+
 ### 2. Deploy Endpoint Telemetry
 Copy the custom Linux audit rules to your target Linux host:
 
@@ -138,6 +142,11 @@ The project includes attack simulation scripts used to validate the detection pi
 #### Expected Workflow:
 
 **File Modification** → **Auditd Event** → **Wazuh Agent** → **Wazuh Manager** → **Custom Detection Rule** → **Security Alert** → **Active Response**
+
+Once triggered, the active response script isolates the offending source IP by inserting `DROP` rules into the host's `iptables` `INPUT` chain:
+
+![Active Response iptables Containment](docs/screenshots/active-response-iptables.png)
+
 
 ### Privilege Escalation Test
 ```Bash
