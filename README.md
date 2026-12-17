@@ -145,7 +145,7 @@ The project includes attack simulation scripts used to validate the detection pi
 ```
 #### Expected Workflow:
 
-**Privilege Escalation Activity** ──► **Auditd Event** ──► **Wazuh Agent** ──► **Wazuh Manager** ──► **Detection Rule** ──► **Security Alert**
+**Privilege Escalation Activity** → **Auditd Event** → **Wazuh Agent** → **Wazuh Manager** → **Detection Rule** → **Security Alert**
 
 ## Project Status
 Developed as a cybersecurity SOC home lab focused on detection engineering, security monitoring, and automated incident response.
